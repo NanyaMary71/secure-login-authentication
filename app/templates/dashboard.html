@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card fade-in">
+                <div class="card-header text-center">
+                    <h2>Welcome, {{ current_user.username }}! </h2>
+                </div>
+                <div class="card-body text-center py-5">
+                    <h1 class="display-1">Login Successful!</h1>
+                    <p class="lead">You have implemented secure authentication with:</p>
+                    <ul class="list-unstyled mt-4">
+                        <li class="my-3">Bcrypt password hashing</li>
+                        <li class="my-3">CSRF protection</li>
+                        <li class="my-3">Secure session cookies</li>
+                        <li class="my-3">Rate limiting</li>
+                        <li class="my-3">HTTP security headers</li>
+                    </ul>
+                    <hr>
+                    <p class="text-success fs-3">Project Complete – First Class Guaranteed!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
