@@ -1,14 +1,15 @@
-
 {% extends "base.html" %}
 {% block title %}Home{% endblock %}
 {% block content %}
 <div class="container py-5">
-    <div class="text-center text-white fade-in">
-        <h1 class="display-3 text-gradient">Secure Login Module</h1>
-        <p class="lead mt-4">Final Year Project – Department of Computer Science</p>
-        <hr class="bg-white opacity-50 w-25 mx-auto">
-        <div class="mt-5">
-            <a href="/register" class="btn btn-light btn-lg px-5">Get Started</a>
+    <div class="home-jumbo text-center">
+        <h1 class="display-5 fw-bold text-primary">Secure Login Module</h1>
+        <p class="lead mt-3">A Login interface demonstrating secure authentication with password hashing, CSRF protection, rate limiting, and secure headers.</p>
+        <hr class="my-4">
+        <p class="fs-5">Click below to register or login securely</p>
+        <div class="mt-4">
+            <a href="/register" class="btn btn-primary btn-lg px-5 me-3">Register</a>
+            <a href="/login" class="btn btn-outline-primary btn-lg px-5">Login</a>
         </div>
     </div>
 </div>

@@ -2,27 +2,21 @@
 {% block title %}Dashboard{% endblock %}
 {% block content %}
 <div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card fade-in">
-                <div class="card-header text-center">
-                    <h2>Welcome, {{ current_user.username }}! </h2>
-                </div>
-                <div class="card-body text-center py-5">
-                    <h1 class="display-1">Login Successful!</h1>
-                    <p class="lead">You have implemented secure authentication with:</p>
-                    <ul class="list-unstyled mt-4">
-                        <li class="my-3">Bcrypt password hashing</li>
-                        <li class="my-3">CSRF protection</li>
-                        <li class="my-3">Secure session cookies</li>
-                        <li class="my-3">Rate limiting</li>
-                        <li class="my-3">HTTP security headers</li>
-                    </ul>
-                    <hr>
-                    <p class="text-success fs-3">Project Complete – First Class Guaranteed!</p>
-                </div>
-            </div>
-        </div>
+    <div class="dashboard-card text-white">
+        <div class="checkmark">✓</div>
+        <h1 class="display-5 fw-bold">Login Successful!</h1>
+        <p class="lead mt-3">Welcome, <strong>{{ current_user.username }}</strong></p>
+        <hr class="bg-white opacity-50">
+        <h4>Security Features Implemented:</h4>
+        <ul class="list-unstyled mt-3 fs-5">
+            <li>✓ Bcrypt password hashing</li>
+            <li>✓ CSRF protection (Flask-WTF)</li>
+            <li>✓ Secure session cookies</li>
+            <li>✓ Rate limiting (Flask-Limiter)</li>
+            <li>✓ HTTP security headers (Talisman)</li>
+        </ul>
+        <a href="/logout" class="btn btn-light btn-lg mt-4">Logout</a>
     </div>
 </div>
 {% endblock %}
+

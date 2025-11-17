@@ -3,6 +3,7 @@ from flask_login import login_user, logout_user, login_required, current_user
 from .models import User
 from .forms import RegisterForm, LoginForm
 from . import db, login_manager
+from datetime import datetime
 
 main = Blueprint('main', __name__)
 
@@ -40,10 +41,12 @@ def login():
         flash('Invalid username or password', 'danger')
     return render_template('login.html', form=form)
 
+from datetime import datetime
+
 @main.route('/dashboard')
 @login_required
 def dashboard():
-    return render_template('dashboard.html')
+    return render_template('dashboard.html', now=datetime.now())
 
 @main.route('/logout')
 @login_required
@@ -55,3 +58,8 @@ def logout():
 @login_manager.user_loader
 def load_user(user_id):
     return User.query.get(int(user_id))
+
+#     @main.route('/dashboard')
+# @login_required
+# def dashboard():
+#     return render_template('dashboard.html')
